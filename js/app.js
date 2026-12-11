@@ -423,15 +423,19 @@
     $("newsletter-email").placeholder = t("nlPlaceholder");
     $("nl-btn").textContent = t("nlButton");
 
-    $("current-date").textContent = new Date().toLocaleDateString(t("locale"), {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric"
-    });
-
+    renderClock();
     renderLangSwitcher();
     $("sample-notice").hidden = !state.usingSamples;
+  }
+
+  // Date and time in the reader's own time zone (the browser's), worded in
+  // the site language. Refreshed every half minute so the time stays right.
+  function renderClock() {
+    var now = new Date();
+    var locale = t("locale");
+    var date = now.toLocaleDateString(locale, { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    var time = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
+    $("current-date").textContent = date + " · " + time;
   }
 
   function renderNav() {
@@ -780,5 +784,6 @@
     renderNav();
     bindEvents();
     route();
+    setInterval(renderClock, 30000);
   });
 })();
