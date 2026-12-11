@@ -615,7 +615,9 @@
     var caption = tr(post, "imageCaption");
     var content = tr(post, "content");
     var blocks = Array.isArray(content) ? content : [content].filter(Boolean);
-    var figure = post.image
+    // A typographic cover made for cards and social previews would only
+    // repeat the headline here, so a post can opt out of the hero figure.
+    var figure = post.image && post.showCoverInArticle !== false
       ? '<figure class="article__figure"><img src="' + esc(post.image) + '" alt="' + esc(title) + '" />' +
         (caption ? "<figcaption>" + esc(caption) + "</figcaption>" : "") +
         "</figure>"
