@@ -413,7 +413,7 @@
         }
       },
       "featured": false,
-      "showCoverInArticle": false
+      "showCoverInArticle": true
     }
   ],
   "_instructions": "HOW TO ADD A POST: 1) Make sure the post's category is listed in 'categories'. 2) Copy the '_postTemplate' object below, paste it inside the 'posts' array, and fill in the fields. 3) Set 'featured': true on exactly one post to pin it as the main story on the home page. 'content' is a list where each item is either a paragraph string or one of: {\"heading\": \"...\", \"subtitle\": \"...\"}, {\"image\": \"path.jpg\", \"caption\": \"...\", \"alt\": \"...\"}, {\"quote\": \"...\"}. Keys starting with an underscore are ignored by the site. TRANSLATIONS: add 'translations': {'pt': {title, subtitle, excerpt, content}} to a post to offer it in Portuguese; posts without a translation fall back to English. Site-wide strings for each language live under site.translations. Set 'showCoverInArticle': false on a post whose cover is a typographic card (it then appears only on the front page and in social previews).",
